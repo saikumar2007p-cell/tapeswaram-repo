@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapeswaram Vaari Devi Home Foods - Traditional Andhra Sweets</title>
+    <meta name="description" content="Authentic Tapeswaram Sweets - Fresh Every Day. Taste our legendary Madatha Kaja, Pootharekulu, and Ariselu made with pure ghee and love in Visakhapatnam. Order online today!">
+    <meta name="keywords" content="Tapeswaram Vaari Devi Home Foods, Madatha Kaja, Pootharekulu, Ariselu, Traditional Andhra Sweets, Visakhapatnam Sweet Shop, Home Foods">
+    <meta name="author" content="Antigravity Web Designs">
+    
+    <!-- External CSS Styling -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Fonts & Icons Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Dynamic JS CDNs (jsPDF for Invoice, QRious for QR codes) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+
+    <!-- Premium Loader Screen -->
+    <div id="loader">
+        <div class="loader-spinner"></div>
+        <h2 style="font-family:'Playfair Display', serif; color: var(--gold); letter-spacing:1px;">Devi Home Foods</h2>
+        <p style="font-size:0.8rem; opacity:0.8; text-transform:uppercase; letter-spacing:2px; margin-top:5px;">Tasting Tradition...</p>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo-wrapper">
+                <i class="fa-solid fa-cookie-bite logo-icon"></i>
+                <div class="brand-details">
+                    <span class="brand-name">Devi Home Foods</span>
+                    <span class="brand-sub">Tapeswaram Sweets</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav id="navbar-pane">
+                <ul>
+                    <li><a href="#" class="active" onclick="scrollToElement('home')">Home</a></li>
+                    <li><a href="#about" onclick="scrollToElement('about')">About</a></li>
+                    <li><a href="#sweets" onclick="scrollToElement('sweets')">Our Sweets</a></li>
+                    <li><a href="#todays-fresh" onclick="scrollToElement('todays-fresh')">Today's Fresh</a></li>
+                    <li><a href="#festivals" onclick="scrollToElement('festivals')">Festival Specials</a></li>
+                    <li><a href="#gallery" onclick="scrollToElement('gallery')">Gallery</a></li>
+                    <li><a href="#reviews" onclick="scrollToElement('reviews')">Reviews</a></li>
+                    <li><a href="#contact" onclick="scrollToElement('contact')">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Navigation Actions -->
+            <div class="nav-actions">
+                <button class="nav-btn" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="nav-btn" id="account-btn" onclick="openModal('account-dashboard-modal')" title="Customer Account Dashboard" aria-label="Open Account">
+                    <i class="fa-solid fa-user-gear"></i>
+                </button>
+                <button class="nav-btn" id="cart-toggle-btn" onclick="openCartDrawer()" title="View Shopping Cart" aria-label="Open Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cart-count-badge">0</span>
+                </button>
+                <button class="mobile-nav-toggle" aria-label="Toggle Navigation Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Premium Andhra Delicacies</span>
+                    <h1 class="hero-title">Authentic Tapeswaram Sweets – <span>Fresh Every Day</span></h1>
+                    <p class="hero-desc">Traditional Andhra Sweets & Savory Snacks made with organic jaggery, pure ghee, and authentic secret recipes handed down through generations.</p>
+                    <div class="hero-btn-group">
+                        <button class="btn btn-primary" onclick="scrollToElement('sweets')"><i class="fa-solid fa-basket-shopping"></i> Order Online</button>
+                        <button class="btn btn-secondary" onclick="scrollToElement('sweets')">View Menu</button>
+                        <button class="btn btn-tertiary" onclick="window.open('https://maps.google.com/?q=Q7H2%2B9F4,+Old+Adavivaram,+Simhachalam,+Adavivaram,+Andhra+Pradesh+530028', '_blank')"><i class="fa-solid fa-location-arrow"></i> Get Directions</button>
+                        <a href="tel:+919652159333" class="btn btn-outline-gold"><i class="fa-solid fa-phone"></i> Call Now</a>
+                    </div>
+                    
+                    <div style="display:flex; gap:16px; margin-top:40px;">
+                        <button class="btn btn-secondary btn-sm" onclick="showQrCodeModal('order')" style="font-size:0.75rem; padding: 8px 14px;"><i class="fa-solid fa-qrcode"></i> Scan to Order QR</button>
+                        <button class="btn btn-secondary btn-sm" onclick="showQrCodeModal('menu')" style="font-size:0.75rem; padding: 8px 14px;"><i class="fa-solid fa-qrcode"></i> Scan to View Menu QR</button>
+                    </div>
+                </div>
+                
+                <div class="hero-media">
+                    <div class="hero-circle-bg"></div>
+                    <div class="hero-img-container">
+                        <!-- Loaded gorgeous traditional sweet picture representation -->
+                        <img src="devi_sweets_hero.jpg" alt="Authentic Andhra Kaja Sweets" class="hero-img">
+                    </div>
+                    <!-- Premium floating tags -->
+                    <div class="floating-badge fb-1">
+                        <i class="fa-solid fa-fire-burner"></i>
+                        <div class="fb-text">
+                            <strong>100% Ghee Prepared</strong>
+                            <p style="font-size:0.65rem; opacity:0.7;">Cow Ghee Sweets</p>
+                        </div>
+                    </div>
+                    <div class="floating-badge fb-2">
+                        <i class="fa-solid fa-medal"></i>
+                        <div class="fb-text">
+                            <strong>No Preservatives</strong>
+                            <p style="font-size:0.65rem; opacity:0.7;">Healthy Home Style</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" style="background-color: rgba(123, 30, 30, 0.02);">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-media">
+                    <div class="about-img-box tall">
+                        <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&q=80&w=500" alt="Making traditional sweets">
+                    </div>
+                    <div class="about-img-box">
+                        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=400" alt="Packaging boxes">
+                    </div>
+                    <div class="about-img-box">
+                        <img src="https://images.unsplash.com/photo-1605697040924-852290f6e0d5?auto=format&fit=crop&q=80&w=400" alt="Andhra sweets festival decoration">
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-tag">Our Heritage</span>
+                    <h3>Crafting Ghee Delights Since Generations</h3>
+                    <p>Welcome to <strong>Tapeswaram Vaari Devi Home Foods</strong>, situated in Simhachalam (Visakhapatnam). We preserve the true essence of Andhra's culinary heritage by serving authentic, fresh sweets made by certified master chefs using age-old recipes.</p>
+                    <p>Whether it is the crispy flaky layers of our signature <strong>Madatha Kaja</strong>, the paper-thin melt-in-the-mouth <strong>Atreyapuram Pootharekulu</strong>, or the warm cardamom flavor of golden <strong>Ariselu</strong>, each dish is processed under sanitary supervision with zero food coloring.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-leaf"></i></div>
+                            <div>
+                                <h4>Organic Ingredients</h4>
+                                <p>Sourced locally including natural jaggery and pure cow ghee.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <h4>Fresh Preparation</h4>
+                                <p>We cook daily batches in our hygienic open-view kitchen.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-gift"></i></div>
+                            <div>
+                                <h4>Festival Gift Boxes</h4>
+                                <p>Elegant, customizable packaging boxes for your loved ones.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon-wrapper"><i class="fa-solid fa-truck-ramp-box"></i></div>
+                            <div>
+                                <h4>Express Delivery</h4>
+                                <p>Freshly delivered to your doorstep within Visakhapatnam.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalogue / Sweets Section -->
+    <section id="sweets">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Order sweets online</span>
+                <h2 class="section-title">Explore Our Digital Menu</h2>
+                <p class="section-desc">Browse through our premium selection of traditional sweets and crispy hot snacks. Add items to your cart, customize packaging weights, and checkout instantly.</p>
+            </div>
+
+            <!-- Catalogue filters and controls -->
+            <div class="catalogue-controls">
+                <div class="search-bar-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-box" placeholder="Search sweets, ingredients, e.g. Kaja, Pootharekulu, Gram Flour..." class="search-input" onkeyup="handleSearch()">
+                </div>
+                
+                <div class="filter-row">
+                    <button class="filter-btn active" onclick="filterCategory(this, 'All')">All Sweets & Snacks</button>
+                    <button class="filter-btn" onclick="filterCategory(this, 'Signature Sweets')">Signature Sweets</button>
+                    <button class="filter-btn" onclick="filterCategory(this, 'Traditional Sweets')">Traditional Sweets</button>
+                    <button class="filter-btn" onclick="filterCategory(this, 'Snacks')">Crispy Snacks</button>
+                </div>
+
+                <div class="dropdown-filters">
+                    <select id="filter-status" class="filter-select" onchange="handleFilterChange()">
+                        <option value="All">Status (All)</option>
+                        <option value="fresh">🟢 Fresh Prepared</option>
+                        <option value="limited">🟡 Limited Stock</option>
+                        <option value="soldout">🔴 Sold Out</option>
+                        <option value="bestsellers">⭐ Bestsellers</option>
+                    </select>
+
+                    <select id="sort-by" class="filter-select" onchange="handleFilterChange()">
+                        <option value="Default">Sort (Default)</option>
+                        <option value="PriceAsc">Price: Low to High</option>
+                        <option value="PriceDesc">Price: High to Low</option>
+                        <option value="ShelfLife">Shelf Life: Longest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Catalogue Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Javascript will load products dynamically here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Fresh Section -->
+    <section id="todays-fresh" style="background-color: rgba(245, 124, 0, 0.03);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Freshly Steamed</span>
+                <h2 class="section-title">Today's Fresh Batch</h2>
+                <p class="section-desc">We bake and cook fresh sweets every single day. See what is prepared hot out of the pan right now. Stock is limited for daily batches!</p>
+            </div>
+            
+            <div id="today-fresh-grid">
+                <!-- Loaded fresh sweet dynamic card -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Specials Section -->
+    <section id="festivals">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Divine Celebrations</span>
+                <h2 class="section-title">Festival Specials & Gift Boxes</h2>
+                <p class="section-desc">Celebrate your family festivals and occasions with our carefully curated ghee combo packs. Packaged in custom traditional luxury gift boxes.</p>
+            </div>
+
+            <div class="festivals-grid">
+                <div class="festival-card">
+                    <div class="festival-banner">
+                        <img src="https://images.unsplash.com/photo-1605697040924-852290f6e0d5?auto=format&fit=crop&q=80&w=400" alt="Sankranti Festival Box">
+                    </div>
+                    <div class="festival-card-content">
+                        <h3>Sankranti Ghee Box</h3>
+                        <p>Enjoy the harvest festival with a loaded mix of Ghee Ariselu, Pootharekulu, and Madatha Kaja sweets.</p>
+                        <span class="offer-tag">10% OFF Combo Price</span>
+                        <button class="btn btn-secondary btn-sm" onclick="handleChatSuggestion('Tell me about Sankranti Combo Box')">Enquire Combo</button>
+                    </div>
+                </div>
+
+                <div class="festival-card">
+                    <div class="festival-banner">
+                        <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&q=80&w=400" alt="Deepavali Sweets Box">
+                    </div>
+                    <div class="festival-card-content">
+                        <h3>Deepavali Sparkle Pack</h3>
+                        <p>Brighten up Diwali with a custom collection of Dry Fruit Laddu, Mysore Pak, and Kaju Katli diamond fudges.</p>
+                        <span class="offer-tag">Free Gift Pack Wrap</span>
+                        <button class="btn btn-secondary btn-sm" onclick="handleChatSuggestion('Tell me about Deepavali Sparkle Pack')">Enquire Combo</button>
+                    </div>
+                </div>
+
+                <div class="festival-card">
+                    <div class="festival-banner">
+                        <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&q=80&w=400" alt="Wedding Gift Hampers">
+                    </div>
+                    <div class="festival-card-content">
+                        <h3>Wedding & Corporate Boxes</h3>
+                        <p>Tailored packaging boxes with customized sweet proportions and custom messages for invitations.</p>
+                        <span class="offer-tag">Bulk Discounts Available</span>
+                        <button class="btn btn-secondary btn-sm" onclick="handleChatSuggestion('Corporate and wedding boxes discounts')">Enquire Bulk</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="background-color: rgba(123, 30, 30, 0.02);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Visual Treats</span>
+                <h2 class="section-title">Devi Foods Kitchen Gallery</h2>
+                <p class="section-desc">Take a look inside our clean packaging process, copper preparation vessels, and delicious ghee-dipped sweets.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1605697040924-852290f6e0d5?auto=format&fit=crop&q=80&w=400" alt="Master sweet preparation">
+                    <div class="gallery-overlay">
+                        <h4>Frying Golden Laddus</h4>
+                        <p>Authentic copper vessels and pure ghee frying.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=400" alt="Neatly packaged sweet box">
+                    <div class="gallery-overlay">
+                        <h4>Eco-friendly Hampers</h4>
+                        <p>Double sealed to ensure freshness and shelf-life.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1605697040924-852290f6e0d5?auto=format&fit=crop&q=80&w=400" alt="Serving sweets to customers">
+                    <div class="gallery-overlay">
+                        <h4>Simhachalam Store Outlet</h4>
+                        <p>Traditional greeting for sweet-loving families.</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&q=80&w=400" alt="Plate of fresh hot kajas">
+                    <div class="gallery-overlay">
+                        <h4>Fresh Madatha Kaja</h4>
+                        <p>Rich syrup dripping from warm layered folds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">Customer Feedback</h2>
+                <p class="section-desc">Read testimonials from our lovely customers. We hold a 4.5/5 rating based on local food reviews.</p>
+            </div>
+
+            <div class="reviews-section-container">
+                <div class="rating-overview-box">
+                    <div class="avg-rating-num">4.5</div>
+                    <div class="star-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <span class="rating-count-lbl">Based on 320+ Google Reviews</span>
+                    <button class="btn btn-outline-gold btn-sm" onclick="handleLeaveReviewRedirect()">Leave a Google Review</button>
+                    
+                    <!-- Leave local review form inside dashboard -->
+                    <div class="review-form-card">
+                        <h4 style="font-family:'Poppins', sans-serif; font-size:1rem; margin-bottom:12px;">Submit Feedback</h4>
+                        <form id="local-review-form" onsubmit="submitReview(event)">
+                            <div class="form-group">
+                                <label class="form-label" for="review-name">Your Name</label>
+                                <input type="text" id="review-name" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Your Rating</label>
+                                <div class="rating-select-stars">
+                                    <i class="fa-solid fa-star active" onclick="setRatingStar(1)"></i>
+                                    <i class="fa-solid fa-star active" onclick="setRatingStar(2)"></i>
+                                    <i class="fa-solid fa-star active" onclick="setRatingStar(3)"></i>
+                                    <i class="fa-solid fa-star active" onclick="setRatingStar(4)"></i>
+                                    <i class="fa-solid fa-star active" onclick="setRatingStar(5)"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="review-comment">Review Comment</label>
+                                <textarea id="review-comment" class="form-input" rows="3" style="resize:vertical;" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Post Review</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="reviews-grid" id="reviews-list">
+                    <!-- Javascript will render reviews dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" style="background-color: rgba(123, 30, 30, 0.02);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Locate Us</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-desc">Visit our sweets kitchen in Simhachalam or contact us directly. We take pre-orders for family functions and shipping requests.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-panel">
+                    <h3 style="color:var(--secondary); margin-bottom:16px;">Tapeswaram Vaari Devi Home Foods</h3>
+                    <p style="font-size:0.9rem; opacity:0.8;">Traditional Andhra Sweets & Home Foods prepared fresh on order.</p>
+                    
+                    <ul class="contact-details-list">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>
+                                <h4>Our Outlet Address</h4>
+                                <p>Q7H2+9F4, Old Adavivaram, Simhachalam, Adavivaram, Andhra Pradesh 530028</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <div>
+                                <h4>Call Official Mobile</h4>
+                                <p>+91 96521 59333 (Pre-orders accepted)</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <div>
+                                <h4>Business Timings</h4>
+                                <p>7:00 AM – 9:30 PM (Open All Days)</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Google Map Integration -->
+                    <div class="map-wrapper">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3799.3090623696877!2d83.2458428!3d17.7770857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a391515efbb50e3%3A0xe54d588523b0922a!2sDEVI%20HOME%20FOODS!5e0!3m2!1sen!2sin!4v1720821600000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <div class="map-btns">
+                        <a href="tel:+919652159333" class="btn btn-secondary btn-sm" style="flex:1;"><i class="fa-solid fa-phone"></i> Call Now</a>
+                        <a href="https://maps.google.com/?q=Q7H2%2B9F4,+Old+Adavivaram,+Simhachalam,+Adavivaram,+Andhra+Pradesh+530028" target="_blank" class="btn btn-outline-gold btn-sm" style="flex:1;"><i class="fa-solid fa-diamond-turn-right"></i> Directions</a>
+                    </div>
+                </div>
+
+                <div class="contact-form-panel">
+                    <h3 style="color:var(--secondary); margin-bottom:20px;">Send Us a Message</h3>
+                    <form id="contact-form" onsubmit="handleContactFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">Customer Name</label>
+                            <input type="text" id="contact-name" class="form-input" required>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label class="form-label" for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-msg">Your Message / Special Request</label>
+                            <textarea id="contact-msg" class="form-input" rows="6" style="resize:vertical;" placeholder="Tell us if you want customizations, catering details, or long-distance shipping boxes..." required></textarea>
+                        </div>
+                        <div style="display:flex; gap:12px;">
+                            <button type="submit" class="btn btn-primary" style="flex:2;">Send Enquiry</button>
+                            <button type="reset" class="btn btn-secondary" style="flex:1;">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>Devi Home Foods</h3>
+                    <p>Bringing you the authentic taste of Tapeswaram. Layered ghee sweets, loaded nut Pootharekulu, and crispy savory snacks prepared under sanitary supervision in Visakhapatnam.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-btn" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="scrollToElement('home')">Store Home</a></li>
+                        <li><a href="#about" onclick="scrollToElement('about')">About Story</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Digital Sweets Menu</a></li>
+                        <li><a href="#todays-fresh" onclick="scrollToElement('todays-fresh')">Fresh Prepared Today</a></li>
+                        <li><a href="#festivals" onclick="scrollToElement('festivals')">Festival Boxes</a></li>
+                        <li><a href="admin.html" target="_blank" style="color: var(--gold); font-weight:bold;"><i class="fa-solid fa-lock"></i> Owner Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Pre-Orders</h4>
+                    <ul class="footer-links">
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Signature Kaja</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Dry Fruit Pootharekulu</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Ghee Ariselu</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Boondi Laddu</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Crispy Murukulu</a></li>
+                        <li><a href="#sweets" onclick="scrollToElement('sweets')">Chekkalu Snacks</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact details</h4>
+                    <p style="font-size:0.85rem; margin-bottom:12px; opacity:0.8;">📍 Simhachalam Road, Adavivaram, Visakhapatnam, 530028</p>
+                    <p style="font-size:0.85rem; margin-bottom:12px; opacity:0.8;">📞 +91 96521 59333</p>
+                    <p style="font-size:0.85rem; opacity:0.8;">⏰ 7:00 AM – 9:30 PM (Every Day)</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Tapeswaram Vaari Devi Home Foods. All Rights Reserved. Crafted with traditional love.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" title="Scroll to Top" aria-label="Scroll to Top">
+        <i class="fa-solid fa-arrow-up-long"></i>
+    </button>
+
+    <!-- FLOATING AI SWEET ASSISTANT WIDGET -->
+    <div id="ai-chat-widget">
+        <button class="ai-toggle-btn" onclick="toggleAiChat()" title="Talk to Devi Sweet Chef Assistant" aria-label="Open AI Assistant">
+            <div class="ai-pulse"></div>
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        
+        <div class="ai-chat-window" id="ai-chat-window">
+            <div class="ai-chat-header">
+                <div class="ai-profile">
+                    <div class="ai-avatar"><i class="fa-solid fa-cookie"></i></div>
+                    <div class="ai-status-info">
+                        <h4>Devi Sweets Chef</h4>
+                        <span>Online assistant</span>
+                    </div>
+                </div>
+                <button class="ai-chat-close" onclick="toggleAiChat()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Chat logs -->
+            <div class="ai-chat-messages" id="ai-messages-list">
+                <!-- Message content loaded by app.js -->
+            </div>
+
+            <!-- Quick Suggestions chips -->
+            <div class="ai-chat-suggestions">
+                <button class="chat-suggestion-chip" onclick="handleChatSuggestion('I want 1kg of Madatha Kaja')">1kg Madatha Kaja</button>
+                <button class="chat-suggestion-chip" onclick="handleChatSuggestion('What ingredients are in Pootharekulu?')">Pootharekulu ingredients</button>
+                <button class="chat-suggestion-chip" onclick="handleChatSuggestion('Do you offer festival gift boxes?')">Gift boxes?</button>
+            </div>
+
+            <!-- Input bar -->
+            <div class="ai-chat-input-area">
+                <input type="text" id="ai-chat-input-text" class="ai-chat-input" placeholder="Type sweet name, prices, or order requests..." onkeydown="if(event.key==='Enter') sendAiMessage()">
+                <button class="ai-chat-send" onclick="sendAiMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART SIDE DRAWER PANEL -->
+    <div id="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Shopping Basket</h3>
+            <button class="cart-drawer-close" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <!-- Cart item list -->
+        <div class="cart-drawer-body" id="cart-items-container">
+            <!-- Loaded dynamically by app.js -->
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="coupon-container">
+                <input type="text" id="coupon-input" placeholder="Enter coupon, e.g. DEVI10" class="coupon-input">
+                <button class="btn btn-secondary btn-sm" onclick="applyCouponCode()" style="padding:4px 12px; font-size:0.75rem;">Apply</button>
+            </div>
+            <div id="coupon-feedback" style="font-size:0.75rem; margin-bottom:8px; font-weight:600;"></div>
+            
+            <div id="loyalty-redeem-feedback" style="font-size:0.75rem; margin-bottom:12px; font-weight:600;"></div>
+
+            <div class="cart-summary-line">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <div class="cart-summary-line" style="color: var(--success);">
+                <span>Total Coupon/Redemption Discount:</span>
+                <span id="cart-discount">-₹0</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>GST (5%):</span>
+                <span id="cart-gst">₹0</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Delivery Charges:</span>
+                <span id="cart-shipping">FREE</span>
+            </div>
+            <div class="cart-summary-line total">
+                <span>Grand Total:</span>
+                <span id="cart-grand-total">₹0</span>
+            </div>
+            
+            <button class="btn btn-primary cart-checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- MODAL 1: CHECKOUT FORM -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Digital Order Placement</h3>
+                <button class="modal-close" onclick="closeModal('checkout-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="checkout-form" onsubmit="submitOrder(event)">
+                    <h4 style="margin-bottom:12px; border-bottom:1px solid rgba(123,30,30,0.1); padding-bottom:4px; font-size:0.95rem;">Contact & Address Details</h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="chk-name">Full Customer Name</label>
+                        <input type="text" id="chk-name" class="form-input" required>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chk-phone">Mobile Number</label>
+                            <input type="tel" id="chk-phone" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chk-email">Email Address</label>
+                            <input type="email" id="chk-email" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chk-house">House / Door Number</label>
+                            <input type="text" id="chk-house" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chk-street">Street / Locality Name</label>
+                            <input type="text" id="chk-street" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chk-area">Landmark Area</label>
+                            <input type="text" id="chk-area" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chk-city">City / District</label>
+                            <input type="text" id="chk-city" class="form-input" value="Visakhapatnam" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chk-state">State Region</label>
+                            <select id="chk-state" class="filter-select" style="width:100%; height:38px;">
+                                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                <option value="Telangana">Telangana</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chk-pincode">Pincode Number</label>
+                            <input type="text" id="chk-pincode" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top:20px; margin-bottom:12px; border-bottom:1px solid rgba(123,30,30,0.1); padding-bottom:4px; font-size:0.95rem;">Delivery Slot & Payment</h4>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label" for="chk-date">Preferred Delivery Date</label>
+                            <input type="date" id="chk-date" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="chk-time">Preferred Delivery Time</label>
+                            <input type="time" id="chk-time" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="chk-payment">Preferred Payment Method</label>
+                        <select id="chk-payment" class="filter-select" style="width:100%; height:38px;">
+                            <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                            <option value="UPI (GPay / PhonePe)">UPI (GPay / PhonePe / Paytm)</option>
+                            <option value="Debit or Credit Card">Debit / Credit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="chk-instructions">Special Preparation Instructions</label>
+                        <input type="text" id="chk-instructions" class="form-input" placeholder="e.g. less sweetness, extra box tag, call before gate...">
+                    </div>
+                    
+                    <div id="checkout-total-summary" style="font-weight:bold; font-size:1rem; margin-top:20px; margin-bottom:20px; color:var(--secondary); text-align:center;">
+                        Order Total to Pay: ₹0
+                    </div>
+
+                    <div style="display:flex; gap:12px;">
+                        <button type="submit" class="btn btn-primary" style="flex:2;">Confirm & Place Order</button>
+                        <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('checkout-modal')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CONFIRMATION & INVOICE -->
+    <div class="modal-overlay" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Registered Successfully!</h3>
+                <button class="modal-close" onclick="closeModal('confirmation-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="confirmation-modal-body">
+                <!-- Rendered dynamically by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: QR CODE SCANNERS -->
+    <div class="modal-overlay" id="qr-modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3>Store Smart QR</h3>
+                <button class="modal-close" onclick="closeModal('qr-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body qr-modal-body" id="qr-modal-body">
+                <!-- QR elements generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ORDER STATUS TRACKING -->
+    <div class="modal-overlay" id="order-tracking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Order Tracking Timeline</h3>
+                <button class="modal-close" onclick="closeModal('order-tracking-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="order-tracking-modal-body">
+                <!-- Timeline status loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: CUSTOMER ACCOUNT / LOYALTY DASHBOARD -->
+    <div class="modal-overlay" id="account-dashboard-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Customer Loyalty & History Portal</h3>
+                <button class="modal-close" onclick="closeModal('account-dashboard-modal')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <!-- Loyalty tier box -->
+                <div class="loyalty-widget-card">
+                    <span class="loyalty-tier-badge" id="loyalty-tier">Bronze Tier Member</span>
+                    <div class="loyalty-points-title" id="loyalty-points">320 Points</div>
+                    <p style="font-size:0.8rem; font-weight:500;">Earn 1 point for every ₹10 spent. Redeem points for immediate cart discounts!</p>
+                    
+                    <div class="loyalty-progress-container">
+                        <div class="loyalty-progress-bar">
+                            <div class="loyalty-progress-fill" id="loyalty-progress-fill"></div>
+                        </div>
+                        <span class="loyalty-next-tier-msg" id="loyalty-next-tier">180 points remaining until Silver level.</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:24px;">
+                    <button class="btn btn-primary btn-sm" id="btn-redeem-loyalty" onclick="toggleLoyaltyRedeem()">Redeem Points (10 pts = ₹1)</button>
+                    <span style="font-size:0.75rem; margin-left:10px; opacity:0.8;">Maximum redeemable value: 20% of cart.</span>
+                    <div id="loyalty-redeem-feedback" style="font-size:0.75rem; margin-top:8px; font-weight:bold; color:var(--success);"></div>
+                </div>
+
+                <h4 style="margin-bottom:12px; border-bottom:1px solid rgba(123,30,30,0.1); padding-bottom:4px; font-size:0.95rem;">Previous Orders History</h4>
+                <div id="orders-history-list" style="max-height:220px; overflow-y:auto; padding-right:6px;">
+                    <!-- Dynamically populated -->
+                </div>
+
+                <div style="text-align:right; margin-top:20px;">
+                    <button class="btn btn-secondary btn-sm" onclick="closeModal('account-dashboard-modal')">Close Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core App logic engine -->
+    <script src="app.js?v=4"></script>
+</body>
+</html>
